@@ -1,0 +1,145 @@
+# Configuració de Sveltia CMS per a la web de Maquetisme i Simulació.
+# Docs: https://sveltiacms.app/en/docs/
+#
+# Per funcionar en producció, el repositori ha d'estar a GitHub i cal triar un
+# mètode d'autenticació (vegeu README.md):
+#   1. Personal Access Token (botó "Sign In with Token" a la pantalla d'entrada).
+#   2. Sveltia CMS Authenticator (OAuth amb GitHub App) amb l'opció base_url.
+
+backend:
+  name: github
+  repo: USUARI/mis-blog   # TODO: canviar pel vostre repositori de GitHub, ex. tonicebrian/mis-blog
+  branch: main
+  # base_url: https://EL-VOSTRE-AUTHENTICATOR.workers.dev   # opcional, si useu Sveltia CMS Authenticator
+
+# En proves local (hugo server) sense GitHub, podeu descomentar:
+# local_backend: true
+
+media_folder: "static/images"
+public_folder: "/images"
+media_folder_for_collections: true   # cada col·lecció pot sobreescriure media_folder/public_folder
+
+locale: ca
+publish_mode: simple   # canvieu a editorial_workflow si voleu revisió amb PR
+slug:
+  encoding: "unicode"
+  sanitize_replacement: "-"
+
+collections:
+  # ---- Portada (textos de la home, llegits per Hugo des de data/portada.yaml)
+  - name: portada
+    label: "Portada"
+    files:
+      - name: portada
+        label: "Textos de la portada"
+        file: data/portada.yaml
+        fields:
+          - { label: "Lema (tagline)", name: tagline, widget: string }
+          - { label: "Llistat de jocs", name: ludics, widget: string }
+          - { label: "Avís del calendari", name: avis_calendari, widget: text }
+
+  # ---- Dades del club (contacte, xarxes, calendari, Drive) a data/club.yaml
+  - name: club
+    label: "El club"
+    files:
+      - name: club
+        label: "Dades de contacte i xarxes"
+        file: data/club.yaml
+        fields:
+          - { label: "Nom del club", name: nom, widget: string }
+          - { label: "Correu", name: email, widget: string }
+          - { label: "Adreça", name: adreca, widget: string }
+          - { label: "Nota de l'adreça", name: adreca_nota, widget: string }
+          - { label: "Instagram (usuari)", name: instagram, widget: string }
+          - { label: "Instagram (URL)", name: instagram_url, widget: string }
+          - { label: "X/Twitter (usuari)", name: twitter, widget: string }
+          - { label: "X/Twitter (URL)", name: twitter_url, widget: string }
+          - { label: "Bluesky (usuari)", name: bluesky, widget: string }
+          - { label: "Bluesky (URL)", name: bluesky_url, widget: string }
+          - { label: "Calendari: iframe embed (URL)", name: calendari_embed, widget: string }
+          - { label: "Calendari: enllaç ICS públic", name: calendari_ics, widget: string }
+          - { label: "Calendari: nom", name: calendari_nom, widget: string }
+          - { label: "Carpeta de recursos a Google Drive", name: drive_url, widget: string }
+
+  # ---- Pàgines estàtiques (Sobre MiS, Instagram, X/Twitter)
+  - name: pagines
+    label: "Pàgines"
+    folder: "content"
+    filter:
+      field: title
+      pattern: '^(Sobre MiS|Instagram|X \(Twitter\))$'
+    fields:
+      - { label: "Títol", name: title, widget: string }
+      - { label: "Descripció (SEO)", name: description, widget: string, required: false }
+      - { label: "Contingut", name: body, widget: markdown }
+
+  # ---- Calendari d'esdeveniments
+  - name: calendari
+    label: "Calendari"
+    folder: "content/calendari"
+    create: true
+    slug: "{{fields.uid | default (slug)}}-{{year}}{{month}}{{day}}"
+    fields:
+      - { label: "Títol", name: title, widget: string }
+      - { label: "Inici", name: date, widget: datetime }
+      - { label: "Fi", name: end, widget: datetime, required: false }
+      - { label: "Ubicació", name: ubicacio, widget: string, required: false, default: "Local de MiS, C/ Princep Jordi 21-23, Barcelona" }
+      - { label: "Descripció", name: body, widget: markdown, required: false }
+      - { label: "UID (només si ve del calendari Google)", name: uid, widget: hidden, required: false }
+      - { label: "Origen", name: origen, widget: hidden, default: "cms" }
+
+  # ---- Arxius / repositori de recursos digitals
+  - name: arxius
+    label: "Arxius"
+    folder: "content/arxius"
+    create: true
+    media_folder: "static/arxius"
+    public_folder: "/arxius"
+    fields:
+      - { label: "Títol", name: title, widget: string }
+      - { label: "Descripció", name: descripcio, widget: text, required: false }
+      - label: "Categoria"
+        name: categoria
+        widget: select
+        options: ["Regles/Manuals", "Escenaris", "Eines", "Enllaços", "Altres"]
+      - { label: "Fitxer (pujar al web)", name: fitxer, widget: file, required: false, media_folder: "static/arxius", public_folder: "/arxius" }
+      - { label: "Enllaç extern (Drive, web...)", name: url_externa, widget: string, required: false }
+      - { label: "Data", name: date, widget: date }
+
+  # ---- Reviews (nova secció)
+  - name: reviews
+    label: "Reviews"
+    folder: "content/reviews"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: ["date", "title", "autor"]
+    fields:
+      - { label: "Títol", name: title, widget: string }
+      - { label: "Autor/a", name: autor, widget: string }
+      - { label: "Data", name: date, widget: date }
+      - { label: "Joc", name: joc, widget: string }
+      - { label: "Enllaç a BoardGameGeek", name: bgg_url, widget: string, required: false }
+      - { label: "Puntuació (0-10)", name: puntuacio, widget: number, required: false, min: 0, max: 10, step: 0.5 }
+      - { label: "Imatge de portada", name: imatge, widget: image, required: false }
+      - { label: "Etiquetes", name: etiquetes, widget: list, required: false }
+      - { label: "Contingut", name: body, widget: markdown }
+      - { label: "Esborrany", name: draft, widget: boolean, default: false, required: false }
+
+  # ---- AARs (After Action Reports) (nova secció)
+  - name: aars
+    label: "AARs"
+    folder: "content/aars"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: ["date", "title", "autor"]
+    fields:
+      - { label: "Títol", name: title, widget: string }
+      - { label: "Autor/a", name: autor, widget: string }
+      - { label: "Data de la partida", name: date, widget: date }
+      - { label: "Joc / sistema", name: joc_sistema, widget: string }
+      - { label: "Escenari", name: escenari, widget: string, required: false }
+      - { label: "Participants", name: participants, widget: list, required: false }
+      - { label: "Resultat", name: resultat, widget: string, required: false }
+      - { label: "Fotos", name: imatges, widget: list, field: { label: "Foto", name: foto, widget: image }, required: false }
+      - { label: "Crònica (AAR)", name: body, widget: markdown }
+      - { label: "Esborrany", name: draft, widget: boolean, default: false, required: false }

@@ -1,0 +1,71 @@
+baseURL = 'https://maquetismeisimulacio.example.org/'
+languageCode = 'ca'
+defaultContentLanguage = 'ca'
+title = 'Maquetisme i Simulació'
+theme = ''
+
+[pagination]
+pagerSize = 12
+
+[params]
+  description = 'MiS és un club de politoxicòmans lúdics de Barcelona. Wargames, minis, temàtics, rol, euros, històric, warhammer, ameritrash... jocs de taula des de 1978.'
+  mainSections = ['calendari', 'arxius', 'reviews', 'aars']
+
+[menu]
+  [[menu.main]]
+    name = 'Inici'
+    url = '/'
+    weight = 1
+  [[menu.main]]
+    name = 'Sobre MiS'
+    url = '/sobre-mis/'
+    weight = 2
+  [[menu.main]]
+    name = 'Calendari'
+    url = '/calendari/'
+    weight = 3
+  [[menu.main]]
+    name = 'Arxius'
+    url = '/arxius/'
+    weight = 4
+  [[menu.main]]
+    name = 'Reviews'
+    url = '/reviews/'
+    weight = 5
+  [[menu.main]]
+    name = 'AARs'
+    url = '/aars/'
+    weight = 6
+  [[menu.main]]
+    name = 'Instagram'
+    url = '/instagram/'
+    weight = 7
+  [[menu.main]]
+    name = 'X / Twitter'
+    url = '/twitter/'
+    weight = 8
+
+[permalinks]
+  calendari = '/calendari/:slugorfilename/'
+  arxius = '/arxius/:slugorfilename/'
+  reviews = '/reviews/:slugorfilename/'
+  aars = '/aars/:slugorfilename/'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.parser]
+      [markup.goldmark.parser.attribute]
+        block = true
+  [markup.highlight]
+    style = 'monokai'
+
+[outputs]
+  home = ['HTML', 'RSS']
+  section = ['HTML', 'RSS']
+
+[outputFormats]
+  [outputFormats.RSS]
+    mediatype = 'application/rss'
+    baseName = 'feed'

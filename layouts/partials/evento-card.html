@@ -1,0 +1,11 @@
+{{ $club := .Site.Data.club }}
+<article class="card event-card">
+  <div class="event-date">
+    <span class="event-day">{{ .Date.Format "02" }}</span>
+    <span class="event-mon">{{ .Date.Format "Jan" }}</span>
+  </div>
+  <div class="event-body">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="muted">{{ .Date.Format "02 Jan 2006 · 15:04" }}{{ if .Params.end }} – {{ time .Params.end | time.Format "15:04" }}{{ end }} · {{ .Params.ubicacio | default $club.adreca }}</p>
+  </div>
+</article>

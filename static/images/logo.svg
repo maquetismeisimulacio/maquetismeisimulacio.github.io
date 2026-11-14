@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <polygon points="32,3 58,18 58,46 32,61 6,46 6,18" fill="#c94f3d"/>
+  <polygon points="32,8 53,20.5 53,43.5 32,56 11,43.5 11,20.5" fill="#faf7f2"/>
+  <text x="32" y="40" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#26221d">MiS</text>
+</svg>

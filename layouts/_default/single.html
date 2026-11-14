@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{ $club := .Site.Data.club }}
+<article class="wrap section article">
+  <header>
+    <h1>{{ .Title }}</h1>
+    <p class="muted">
+      {{ if eq .Section "reviews" }}
+        {{ with .Params.joc }}<strong>{{ . }}</strong> · {{ end }}
+        {{ with .Params.puntuacio }}<span class="score">{{ . }}/10</span> · {{ end }}
+        per {{ .Params.autor | default "soci" }} · {{ .Date.Format "02 Jan 2006" }}
+      {{ else if eq .Section "aars" }}
+        {{ with .Params.joc_sistema }}<strong>{{ . }}</strong> · {{ end }}
+        {{ with .Params.escenari }}{{ . }} · {{ end }}
+        per {{ .Params.autor | default "soci" }} · {{ .Date.Format "02 Jan 2006" }}
+      {{ else if eq .Section "calendari" }}
+        🗓️ {{ .Date.Format "02 Jan 2006 · 15:04" }}{{ if .Params.end }} – {{ time .Params.end | time.Format "15:04" }}{{ end }}
+        · {{ .Params.ubicacio | default $club.adreca }}
+      {{ else if eq .Section "arxius" }}
+        {{ .Params.categoria | default "" }} · {{ .Date.Format "02 Jan 2006" }}
+      {{ else }}
+        {{ .Date.Format "02 Jan 2006" }}
+      {{ end }}
+    </p>
+  </header>
+
+  {{ with .Params.imatge }}<img class="article-img" src="{{ . | relURL }}" alt="{{ $.Title }}">{{ end }}
+
+  {{ if eq .Section "reviews" }}
+    {{ with .Params.bgg_url }}<p>🎲 <a href="{{ . }}">Fitxa a BoardGameGeek</a></p>{{ end }}
+    {{ with .Params.etiquetes }}<p class="tags">{{ range . }}<span class="tag">{{ . }}</span> {{ end }}</p>{{ end }}
+  {{ end }}
+  {{ if eq .Section "aars" }}
+    {{ with .Params.participants }}<p><strong>Participants:</strong> {{ delimit . ", " }}</p>{{ end }}
+    {{ with .Params.resultat }}<p><strong>Resultat:</strong> {{ . }}</p>{{ end }}
+  {{ end }}
+  {{ if eq .Section "arxius" }}
+    {{ with .Params.descripcio }}<p>{{ . }}</p>{{ end }}
+    <p>
+      {{ if .Params.fitxer }}<a class="btn" href="{{ .Params.fitxer | relURL }}">⬇️ Descarregar fitxer</a>{{ end }}
+      {{ if .Params.url_externa }}<a class="btn btn-ghost" href="{{ .Params.url_externa }}">🔗 Veure a l'original</a>{{ end }}
+    </p>
+  {{ end }}
+
+  <div class="content">{{ .Content }}</div>
+
+  {{ if eq .Section "aars" }}
+    {{ with .Params.imatges }}
+      <div class="gallery">
+        {{ range . }}<a href="{{ . | relURL }}"><img src="{{ . | relURL }}" alt=""></a>{{ end }}
+      </div>
+    {{ end }}
+  {{ end }}
+</article>
+{{ end }}

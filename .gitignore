@@ -1,0 +1,13 @@
+# Hugo
+/public/
+/resources/
+/assets/jsconfig.json
+/hugo_stats.json
+/.hugo_build.lock
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

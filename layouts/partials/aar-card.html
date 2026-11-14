@@ -1,0 +1,9 @@
+<article class="card">
+  {{ with .Params.imatges }}{{ with index . 0 }}<a href="{{ $.RelPermalink }}"><img class="card-img" src="{{ . | relURL }}" alt="{{ $.Title }}"></a>{{ end }}{{ end }}
+  <div class="card-body">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="muted">{{ .Params.joc_sistema | default "" }}{{ if .Params.escenari }} · {{ .Params.escenari }}{{ end }}<br>
+    per {{ .Params.autor | default "soci" }} · {{ .Date.Format "02 Jan 2006" }}</p>
+    <p>{{ .Summary }}</p>
+  </div>
+</article>

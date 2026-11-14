@@ -1,0 +1,17 @@
+# Dades del club, editables des del CMS (Sveltia) a la col·lecció "El club".
+nom: "Maquetisme i Simulació (MiS)"
+email: "maquetismeisimulacio@gmail.com"
+adreca: "C/ Princep Jordi 21-23, Esc. B, Entr-1, 08014 Barcelona"
+adreca_nota: "Molt a prop de Plaça Espanya. Super cèntric!"
+instagram: "@mis_boardgameclub"
+instagram_url: "https://www.instagram.com/mis_boardgameclub/"
+twitter: "@MiS_wargameclub"
+twitter_url: "https://twitter.com/MiS_wargameclub"
+bluesky: "@mis-wargameclub.bsky.social"
+bluesky_url: "https://bsky.app/profile/mis-wargameclub.bsky.social"
+# Calendari públic de Google Calendar del club (el que ja teníem al Google Sites).
+calendari_embed: "https://www.google.com/calendar/embed?color=%23fa573c&embed_style=WyJhdDplbWI6c3QiLCIjZTBlMGUwIiwiI2VkZWRlZCIsIiM0MTg0ZjMiLCJyb2JvdG8iLCIjNjM2MzYzIiw1MDAsIiNmZmYiXQo&eopt=0&mode=agenda&showCalendars=1&showPrint=0&showTz=0&src=eef2e116f5bda715f1607cc71d0bf375e81876e72a4526e045270ff2633d3432@group.calendar.google.com"
+calendari_ics: "https://calendar.google.com/calendar/ical/eef2e116f5bda715f1607cc71d0bf375e81876e72a4526e045270ff2633d3432%40group.calendar.google.com/public/basic.ics"
+calendari_nom: "Partides Maquetisme i Simulació"
+# Carpeta de Drive amb el repositori de recursos digitals (secció Arxius del Google Sites antic).
+drive_url: "https://drive.google.com/drive/folders/1-5iVoopgCJKwFbqQOo4kHqhgj8wUuNHu"

@@ -1,0 +1,48 @@
+{{ define "main" }}
+{{ $portada := .Site.Data.portada }}
+{{ $club := .Site.Data.club }}
+
+<section class="hero wrap">
+  <h1>{{ .Site.Title }}</h1>
+  <p class="tagline">{{ $portada.tagline }}</p>
+  <p class="ludics">{{ $portada.ludics }}</p>
+</section>
+
+<section class="wrap section">
+  <h2>🗓️ Calendari</h2>
+  <p class="muted">{{ $portada.avis_calendari }}</p>
+  <div class="calendar-embed">
+    <iframe src="{{ $club.calendari_embed }}" title="{{ $club.calendari_nom }}" loading="lazy"></iframe>
+  </div>
+  {{ $events := where (where .Site.RegularPages "Section" "calendari") "Date" "ge" now }}
+  {{ $events = $events.ByDate | first 6 }}
+  {{ if $events }}
+    <div class="cards">
+      {{ range $events }}{{ partial "evento-card.html" . }}{{ end }}
+    </div>
+  {{ end }}
+  <p><a class="btn" href="{{ "calendari/" | relURL }}">Veure tot el calendari →</a></p>
+</section>
+
+{{ $reviews := where (where .Site.RegularPages "Section" "reviews") "Draft" "ne" true | first 3 }}
+{{ if $reviews }}
+<section class="wrap section">
+  <h2>🎲 Últimes reviews</h2>
+  <div class="cards">
+    {{ range $reviews }}{{ partial "review-card.html" . }}{{ end }}
+  </div>
+  <p><a class="btn" href="{{ "reviews/" | relURL }}">Totes les reviews →</a></p>
+</section>
+{{ end }}
+
+{{ $aars := where (where .Site.RegularPages "Section" "aars") "Draft" "ne" true | first 3 }}
+{{ if $aars }}
+<section class="wrap section">
+  <h2>⚔️ Últims AARs</h2>
+  <div class="cards">
+    {{ range $aars }}{{ partial "aar-card.html" . }}{{ end }}
+  </div>
+  <p><a class="btn" href="{{ "aars/" | relURL }}">Tots els AARs →</a></p>
+</section>
+{{ end }}
+{{ end }}

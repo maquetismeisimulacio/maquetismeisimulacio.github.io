@@ -1,0 +1,25 @@
+{{ $club := .Site.Data.club }}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <strong>{{ $club.nom }}</strong><br>
+      {{ $club.adreca }}<br>
+      <span class="muted">{{ $club.adreca_nota }}</span>
+    </div>
+    <div>
+      <strong>Contacte</strong><br>
+      ✉️ <a href="mailto:{{ $club.email }}">{{ $club.email }}</a><br>
+      📷 <a href="{{ $club.instagram_url }}">{{ $club.instagram }}</a><br>
+      🐦 <a href="{{ $club.twitter_url }}">{{ $club.twitter }}</a><br>
+      🦋 <a href="{{ $club.bluesky_url }}">{{ $club.bluesky }}</a>
+    </div>
+    <div>
+      <strong>Web</strong><br>
+      <a href="{{ "calendari/" | relURL }}">Calendari</a> ·
+      <a href="{{ "arxius/" | relURL }}">Arxius</a> ·
+      <a href="{{ "reviews/" | relURL }}">Reviews</a> ·
+      <a href="{{ "aars/" | relURL }}">AARs</a><br>
+      <span class="muted">Fet amb Hugo + Sveltia CMS · <a href="{{ "admin/" | relURL }}">Admin</a></span>
+    </div>
+  </div>
+</footer>
