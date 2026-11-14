@@ -104,7 +104,7 @@ collections:
         options: ["Regles/Manuals", "Escenaris", "Eines", "Enllaços", "Altres"]
       - { label: "Fitxer (pujar al web)", name: fitxer, widget: file, required: false, media_folder: "static/arxius", public_folder: "/arxius" }
       - { label: "Enllaç extern (Drive, web...)", name: url_externa, widget: string, required: false }
-      - { label: "Data", name: date, widget: date }
+      - { label: "Data", name: date, widget: datetime, type: date, format: "YYYY-MM-DD" }
 
   # ---- Reviews (nova secció)
   - name: reviews
@@ -116,7 +116,7 @@ collections:
     fields:
       - { label: "Títol", name: title, widget: string }
       - { label: "Autor/a", name: autor, widget: string }
-      - { label: "Data", name: date, widget: date }
+      - { label: "Data", name: date, widget: datetime, type: date, format: "YYYY-MM-DD" }
       - { label: "Joc", name: joc, widget: string }
       - { label: "Enllaç a BoardGameGeek", name: bgg_url, widget: string, required: false }
       - { label: "Puntuació (0-10)", name: puntuacio, widget: number, required: false, min: 0, max: 10, step: 0.5 }
@@ -135,7 +135,7 @@ collections:
     fields:
       - { label: "Títol", name: title, widget: string }
       - { label: "Autor/a", name: autor, widget: string }
-      - { label: "Data de la partida", name: date, widget: date }
+      - { label: "Data de la partida", name: date, widget: datetime, type: date, format: "YYYY-MM-DD" }
       - { label: "Joc / sistema", name: joc_sistema, widget: string }
       - { label: "Escenari", name: escenari, widget: string, required: false }
       - { label: "Participants", name: participants, widget: list, required: false }

@@ -17,7 +17,7 @@
         · {{ .Params.ubicacio | default $club.adreca }}
       {{ else if eq .Section "arxius" }}
         {{ .Params.categoria | default "" }} · {{ .Date.Format "02 Jan 2006" }}
-      {{ else }}
+      {{ else if not .Date.IsZero }}
         {{ .Date.Format "02 Jan 2006" }}
       {{ end }}
     </p>
