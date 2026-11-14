@@ -24,8 +24,25 @@ DEFAULT_ICS = (
     "%40group.calendar.google.com/public/basic.ics"
 )
 
-TZ = dt.timezone(dt.timedelta(hours=1), "CET")  # approximation; Europe/Madrid winter
+try:
+    from zoneinfo import ZoneInfo
+    MADRID = ZoneInfo("Europe/Madrid")
+except Exception:  # fallback sense tzdata
+    MADRID = dt.timezone(dt.timedelta(hours=1), "CET")
 UA = {"User-Agent": "Mozilla/5.0 (mis-blog calendar sync)"}
+
+
+def parse_dt(value: str, params: str) -> dt.datetime:
+    value = value.strip()
+    if "TZID" in params:
+        naive = dt.datetime.strptime(value, "%Y%m%dT%H%M%S")
+        try:
+            return naive.replace(tzinfo=ZoneInfo("Europe/Madrid"))
+        except Exception:
+            return naive.replace(tzinfo=MADRID)
+    if value.endswith("Z"):
+        return dt.datetime.strptime(value, "%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
+    return dt.datetime.strptime(value, "%Y%m%dT%H%M%S").replace(tzinfo=dt.timezone.utc)
 
 
 def fetch(url: str) -> str:
@@ -36,16 +53,6 @@ def fetch(url: str) -> str:
 
 def unfold(text: str) -> str:
     return re.sub(r"\r?\n[ \t]", "", text)
-
-
-def parse_dt(value: str, params: str) -> dt.datetime:
-    value = value.strip()
-    if "TZID" in params:
-        naive = dt.datetime.strptime(value, "%Y%m%dT%H%M%S")
-        return naive.replace(tzinfo=dt.timezone(dt.timedelta(hours=1)))  # Europe/Madrid approx
-    if value.endswith("Z"):
-        return dt.datetime.strptime(value, "%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
-    return dt.datetime.strptime(value, "%Y%m%dT%H%M%S").replace(tzinfo=dt.timezone.utc)
 
 
 def ics_field(block: str, name: str):
@@ -86,8 +93,8 @@ def expand_rrule(dtstart: dt.datetime, rrule: str, until: dt.datetime):
             else dt.datetime.strptime(u, "%Y%m%dT%H%M%S").replace(tzinfo=dt.timezone.utc)
     days = [weekday_map[d] for d in byday if d in weekday_map] or [dtstart.weekday()]
     out = []
-    week0 = dtstart - dt.timedelta(days=dtstart.weekday())
-    week = week0
+    # setmana base a les 00:00 per no duplicar l'hora de dtstart
+    week = (dtstart - dt.timedelta(days=dtstart.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
     while week <= until:
         for d in days:
             occ = week + dt.timedelta(days=d, hours=dtstart.hour, minutes=dtstart.minute,
@@ -103,7 +110,9 @@ def expand_rrule(dtstart: dt.datetime, rrule: str, until: dt.datetime):
 
 
 def fmt_hugo_date(d: dt.datetime) -> str:
-    return d.strftime("%Y-%m-%dT%H:%M:%S") + "+01:00"
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=dt.timezone.utc)
+    return d.astimezone(MADRID).isoformat(timespec="seconds")
 
 
 def yaml_escape(s: str) -> str:

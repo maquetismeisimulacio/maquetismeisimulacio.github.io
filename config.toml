@@ -2,7 +2,7 @@ baseURL = 'https://maquetismeisimulacio.example.org/'
 languageCode = 'ca'
 defaultContentLanguage = 'ca'
 title = 'Maquetisme i Simulació'
-theme = ''
+buildFuture = true   # els esdeveniments del calendari tenen dates futures
 
 [pagination]
 pagerSize = 12
@@ -46,10 +46,10 @@ pagerSize = 12
     weight = 8
 
 [permalinks]
-  calendari = '/calendari/:slugorfilename/'
-  arxius = '/arxius/:slugorfilename/'
-  reviews = '/reviews/:slugorfilename/'
-  aars = '/aars/:slugorfilename/'
+  calendari = '/calendari/:slugorcontentbasename/'
+  arxius = '/arxius/:slugorcontentbasename/'
+  reviews = '/reviews/:slugorcontentbasename/'
+  aars = '/aars/:slugorcontentbasename/'
 
 [markup]
   [markup.goldmark]
