@@ -1,0 +1,58 @@
+[contacte]
+other = "Contacte"
+[web]
+other = "Web"
+[fet_amb]
+other = "Fet amb Hugo + Sveltia CMS"
+[calendari]
+other = "Calendari"
+[veure_calendari]
+other = "Veure tot el calendari →"
+[ultimes_reviews]
+other = "Últimes reviews"
+[totes_reviews]
+other = "Totes les reviews →"
+[ultims_aars]
+other = "Últims AARs"
+[tots_aars]
+other = "Tots els AARs →"
+[propers_esdeveniments]
+other = "Propers esdeveniments"
+[esdeveniments_passats]
+other = "Esdeveniments passats"
+[descarregar]
+other = "Descarregar"
+[descarregar_fitxer]
+other = "Descarregar fitxer"
+[enllac_extern]
+other = "Enllaç extern"
+[veure_original]
+other = "Veure a l'original"
+[participants]
+other = "Participants"
+[resultat]
+other = "Resultat"
+[fitxa_bgg]
+other = "Fitxa a BoardGameGeek"
+[anteriors]
+other = "← Anteriors"
+[seguents]
+other = "Següents →"
+[adreca_nota]
+other = "Molt a prop de Plaça Espanya. Super cèntric!"
+[calendari_nom]
+other = "Partides Maquetisme i Simulació"
+[administrador]
+other = "administrador del web"
+[arxius_intro]
+other = "Els socis poden afegir nous recursos des de l'{{ .admin }}."
+[reviews_intro]
+other = "Els socis poden publicar la seva review des de l'{{ .admin }}."
+[aars_intro]
+other = "Els socis poden publicar el seu AAR des de l'{{ .admin }}."
+[calendari_embed_alt]
+other = "Calendari de partides del club"
+[arxius]
+other = "Arxius"
+[sobre_mis]
+other = "Sobre MiS"

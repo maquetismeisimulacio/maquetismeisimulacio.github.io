@@ -125,7 +125,10 @@ def main():
     ap.add_argument("--repo", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap.add_argument("--desde", default=(dt.date.today() - dt.timedelta(days=30)).isoformat())
     ap.add_argument("--hasta", default=(dt.date.today() + dt.timedelta(days=180)).isoformat())
+    ap.add_argument("--locales", default="ca,es,en",
+                    help="Idiomes per als quals es genera cada ocurrència (ca va sense sufix)")
     args = ap.parse_args()
+    locales = [l.strip() for l in args.locales.split(",") if l.strip()]
 
     desde = dt.datetime.fromisoformat(args.desde).replace(tzinfo=dt.timezone.utc)
     hasta = dt.datetime.fromisoformat(args.hasta).replace(tzinfo=dt.timezone.utc) + dt.timedelta(days=1)
@@ -152,7 +155,8 @@ def main():
                 continue
             occ_end = occ + (dtend - dtstart)
             slug = hashlib.sha1(f"{uid}|{occ.isoformat()}".encode()).hexdigest()[:12]
-            fname = os.path.join(outdir, f"{occ.strftime('%Y-%m-%d')}-{slug}.md")
+            base = os.path.join(outdir, f"{occ.strftime('%Y-%m-%d')}-{slug}")
+            fname = base + ".md"
             if os.path.exists(fname):
                 count_skip += 1
                 continue
@@ -168,8 +172,10 @@ uid: {yaml_escape(uid)}
 
 {md}
 """
-            with open(fname, "w", encoding="utf-8") as f:
-                f.write(body)
+            for loc in locales:
+                out = fname if loc == "ca" else f"{base}.{loc}.md"
+                with open(out, "w", encoding="utf-8") as f:
+                    f.write(body)
             count_new += 1
     print(f"Eventos ICS: {len(events)} | ocurrencias nuevas: {count_new} | ya existentes: {count_skip}")
     return 0

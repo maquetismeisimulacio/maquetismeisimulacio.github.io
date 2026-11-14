@@ -4,22 +4,22 @@
     <div>
       <strong>{{ $club.nom }}</strong><br>
       {{ $club.adreca }}<br>
-      <span class="muted">{{ $club.adreca_nota }}</span>
+      <span class="muted">{{ i18n "adreca_nota" }}</span>
     </div>
     <div>
-      <strong>Contacte</strong><br>
-      ✉️ <a href="mailto:{{ $club.email }}">{{ $club.email }}</a><br>
-      📷 <a href="{{ $club.instagram_url }}">{{ $club.instagram }}</a><br>
-      🐦 <a href="{{ $club.twitter_url }}">{{ $club.twitter }}</a><br>
-      🦋 <a href="{{ $club.bluesky_url }}">{{ $club.bluesky }}</a>
+      <strong>{{ i18n "contacte" }}</strong><br>
+      <a class="social" href="mailto:{{ $club.email }}">{{ partial "icon.html" "mail" }}<span>{{ $club.email }}</span></a><br>
+      <a class="social" href="{{ $club.instagram_url }}">{{ partial "icon.html" "instagram" }}<span>{{ $club.instagram }}</span></a><br>
+      <a class="social" href="{{ $club.twitter_url }}">{{ partial "icon.html" "x" }}<span>{{ $club.twitter }}</span></a><br>
+      <a class="social" href="{{ $club.bluesky_url }}">{{ partial "icon.html" "bluesky" }}<span>{{ $club.bluesky }}</span></a>
     </div>
     <div>
-      <strong>Web</strong><br>
-      <a href="{{ "calendari/" | relURL }}">Calendari</a> ·
-      <a href="{{ "arxius/" | relURL }}">Arxius</a> ·
-      <a href="{{ "reviews/" | relURL }}">Reviews</a> ·
-      <a href="{{ "aars/" | relURL }}">AARs</a><br>
-      <span class="muted">Fet amb Hugo + Sveltia CMS · <a href="{{ "admin/" | relURL }}">Admin</a></span>
+      <strong>{{ i18n "web" }}</strong><br>
+      <a href="{{ "calendari/" | relLangURL }}">{{ i18n "calendari" }}</a> ·
+      <a href="{{ "arxius/" | relLangURL }}">{{ i18n "arxius" }}</a> ·
+      <a href="{{ "reviews/" | relLangURL }}">Reviews</a> ·
+      <a href="{{ "aars/" | relLangURL }}">AARs</a><br>
+      <span class="muted">{{ i18n "fet_amb" }} · <a href="{{ "admin/" | relURL }}">Admin</a></span>
     </div>
   </div>
 </footer>

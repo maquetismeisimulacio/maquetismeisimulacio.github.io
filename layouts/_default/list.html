@@ -8,14 +8,14 @@
     {{ $futurs := where .Pages ".Date" "ge" now }}
     {{ $passats := where .Pages ".Date" "lt" now }}
     {{ if $futurs }}
-      <h2>Propers esdeveniments</h2>
+      <h2>{{ i18n "propers_esdeveniments" }}</h2>
       <div class="cards">
         {{ range $futurs.ByDate }}{{ partial "evento-card.html" . }}{{ end }}
       </div>
     {{ end }}
     {{ if $passats }}
       <details class="past">
-        <summary>Esdeveniments passats ({{ len $passats }})</summary>
+        <summary>{{ i18n "esdeveniments_passats" }} ({{ len $passats }})</summary>
         <div class="cards">
           {{ range $passats.ByDate.Reverse | first 20 }}{{ partial "evento-card.html" . }}{{ end }}
         </div>
@@ -30,14 +30,14 @@
             <p class="muted">{{ .Params.categoria | default "" }} · {{ .Date.Format "02 Jan 2006" }}</p>
             {{ with .Params.descripcio }}<p>{{ . }}</p>{{ end }}
             <p>
-              {{ if .Params.fitxer }}<a class="btn btn-small" href="{{ .Params.fitxer | relURL }}">⬇️ Descarregar</a>{{ end }}
-              {{ if .Params.url_externa }}<a class="btn btn-small btn-ghost" href="{{ .Params.url_externa }}">🔗 Enllaç extern</a>{{ end }}
+              {{ if .Params.fitxer }}<a class="btn btn-small" href="{{ .Params.fitxer | relURL }}">⬇️ {{ i18n "descarregar" }}</a>{{ end }}
+              {{ if .Params.url_externa }}<a class="btn btn-small btn-ghost" href="{{ .Params.url_externa }}">🔗 {{ i18n "enllac_extern" }}</a>{{ end }}
             </p>
           </div>
         </article>
       {{ end }}
     </div>
-    {{ with $club.drive_url }}<p class="muted">Repositori complet a Google Drive: <a href="{{ . }}">{{ . }}</a></p>{{ end }}
+    {{ with $club.drive_url }}<p class="muted"><a href="{{ . }}">{{ . }}</a></p>{{ end }}
   {{ else if eq .Section "reviews" }}
     <div class="cards">
       {{ range .Pages.ByDate.Reverse }}{{ partial "review-card.html" . }}{{ end }}
@@ -55,8 +55,8 @@
   {{ with .Paginator }}
     {{ if gt .TotalPages 1 }}
       <nav class="pagination">
-        {{ if .HasPrev }}<a class="btn btn-ghost" href="{{ .Prev.URL }}">← Anteriors</a>{{ end }}
-        {{ if .HasNext }}<a class="btn btn-ghost" href="{{ .Next.URL }}">Següents →</a>{{ end }}
+        {{ if .HasPrev }}<a class="btn btn-ghost" href="{{ .Prev.URL }}">{{ i18n "anteriors" }}</a>{{ end }}
+        {{ if .HasNext }}<a class="btn btn-ghost" href="{{ .Next.URL }}">{{ i18n "seguents" }}</a>{{ end }}
       </nav>
     {{ end }}
   {{ end }}

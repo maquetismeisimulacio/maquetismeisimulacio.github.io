@@ -1,51 +1,111 @@
 baseURL = 'https://maquetismeisimulacio.example.org/'
-languageCode = 'ca'
 defaultContentLanguage = 'ca'
-title = 'Maquetisme i Simulació'
-buildFuture = true   # els esdeveniments del calendari tenen dates futures
+defaultContentLanguageInSubdir = false   # el català a l'arrel, es/en a /es/ i /en/
+buildFuture = true                        # els esdeveniments del calendari tenen dates futures
 
 [pagination]
 pagerSize = 12
 
+[languages]
+  [languages.ca]
+    languageName = 'Català'
+    weight = 1
+    title = 'Maquetisme i Simulació'
+    [languages.ca.params]
+      description = 'MiS és un club de politoxicòmans lúdics de Barcelona. Wargames, minis, temàtics, rol, euros, històric, warhammer, ameritrash... jocs de taula des de 1978.'
+    [languages.ca.menu]
+      [[languages.ca.menu.main]]
+        name = 'Inici'
+        url = '/'
+        weight = 1
+      [[languages.ca.menu.main]]
+        name = 'Sobre MiS'
+        url = '/sobre-mis/'
+        weight = 2
+      [[languages.ca.menu.main]]
+        name = 'Calendari'
+        url = '/calendari/'
+        weight = 3
+      [[languages.ca.menu.main]]
+        name = 'Arxius'
+        url = '/arxius/'
+        weight = 4
+      [[languages.ca.menu.main]]
+        name = 'Reviews'
+        url = '/reviews/'
+        weight = 5
+      [[languages.ca.menu.main]]
+        name = 'AARs'
+        url = '/aars/'
+        weight = 6
+  [languages.es]
+    languageName = 'Español'
+    weight = 2
+    title = 'Maquetismo y Simulación'
+    [languages.es.params]
+      description = 'MiS es un club de jugones de Barcelona. Wargames, minis, temáticos, rol, euros, histórico, warhammer, ameritrash... juegos de mesa desde 1978.'
+    [languages.es.menu]
+      [[languages.es.menu.main]]
+        name = 'Inicio'
+        url = '/es/'
+        weight = 1
+      [[languages.es.menu.main]]
+        name = 'Sobre MiS'
+        url = '/es/sobre-mis/'
+        weight = 2
+      [[languages.es.menu.main]]
+        name = 'Calendario'
+        url = '/es/calendari/'
+        weight = 3
+      [[languages.es.menu.main]]
+        name = 'Archivos'
+        url = '/es/arxius/'
+        weight = 4
+      [[languages.es.menu.main]]
+        name = 'Reviews'
+        url = '/es/reviews/'
+        weight = 5
+      [[languages.es.menu.main]]
+        name = 'AARs'
+        url = '/es/aars/'
+        weight = 6
+  [languages.en]
+    languageName = 'English'
+    weight = 3
+    title = 'Maquetisme i Simulació'
+    [languages.en.params]
+      description = 'MiS is a board game club in Barcelona. Wargames, minis, thematic, rol, euros, historical, warhammer, ameritrash... tabletop games since 1978.'
+    [languages.en.menu]
+      [[languages.en.menu.main]]
+        name = 'Home'
+        url = '/en/'
+        weight = 1
+      [[languages.en.menu.main]]
+        name = 'About MiS'
+        url = '/en/sobre-mis/'
+        weight = 2
+      [[languages.en.menu.main]]
+        name = 'Calendar'
+        url = '/en/calendari/'
+        weight = 3
+      [[languages.en.menu.main]]
+        name = 'Archives'
+        url = '/en/arxius/'
+        weight = 4
+      [[languages.en.menu.main]]
+        name = 'Reviews'
+        url = '/en/reviews/'
+        weight = 5
+      [[languages.en.menu.main]]
+        name = 'AARs'
+        url = '/en/aars/'
+        weight = 6
+
 [params]
-  description = 'MiS és un club de politoxicòmans lúdics de Barcelona. Wargames, minis, temàtics, rol, euros, històric, warhammer, ameritrash... jocs de taula des de 1978.'
   mainSections = ['calendari', 'arxius', 'reviews', 'aars']
 
-[menu]
-  [[menu.main]]
-    name = 'Inici'
-    url = '/'
-    weight = 1
-  [[menu.main]]
-    name = 'Sobre MiS'
-    url = '/sobre-mis/'
-    weight = 2
-  [[menu.main]]
-    name = 'Calendari'
-    url = '/calendari/'
-    weight = 3
-  [[menu.main]]
-    name = 'Arxius'
-    url = '/arxius/'
-    weight = 4
-  [[menu.main]]
-    name = 'Reviews'
-    url = '/reviews/'
-    weight = 5
-  [[menu.main]]
-    name = 'AARs'
-    url = '/aars/'
-    weight = 6
-  [[menu.main]]
-    name = 'Instagram'
-    url = '/instagram/'
-    weight = 7
-  [[menu.main]]
-    name = 'X / Twitter'
-    url = '/twitter/'
-    weight = 8
-
 [permalinks]
+  page = '/:slugorcontentbasename/'
   calendari = '/calendari/:slugorcontentbasename/'
   arxius = '/arxius/:slugorcontentbasename/'
   reviews = '/reviews/:slugorcontentbasename/'

@@ -72,6 +72,22 @@ a:hover { color: var(--accent); }
 .site-nav a:hover { color: #fff; }
 .site-nav a.active { color: #fff; border-bottom-color: var(--accent); }
 
+.lang-switch { margin-left: auto; display: flex; gap: 0.4rem; align-items: center; }
+.lang-switch a {
+  color: #cfc8bc;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #4a443c;
+  padding: 0.12rem 0.5rem;
+  border-radius: 6px;
+}
+.lang-switch a:hover { color: #fff; border-color: #8a8175; }
+.lang-switch a.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.icon { width: 18px; height: 18px; flex: none; }
+.social { display: inline-flex; align-items: center; gap: 0.45rem; }
+
 /* Hero */
 .hero { text-align: center; padding: 3.2rem 1.2rem 2rem; }
 .hero h1 { font-size: 2.6rem; margin: 0 0 0.4rem; letter-spacing: 0.5px; }

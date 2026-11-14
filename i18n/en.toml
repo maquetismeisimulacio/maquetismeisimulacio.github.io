@@ -1,0 +1,58 @@
+[contacte]
+other = "Contact"
+[web]
+other = "Site"
+[fet_amb]
+other = "Built with Hugo + Sveltia CMS"
+[calendari]
+other = "Calendar"
+[veure_calendari]
+other = "See the full calendar →"
+[ultimes_reviews]
+other = "Latest reviews"
+[totes_reviews]
+other = "All reviews →"
+[ultims_aars]
+other = "Latest AARs"
+[tots_aars]
+other = "All AARs →"
+[propers_esdeveniments]
+other = "Upcoming events"
+[esdeveniments_passats]
+other = "Past events"
+[descarregar]
+other = "Download"
+[descarregar_fitxer]
+other = "Download file"
+[enllac_extern]
+other = "External link"
+[veure_original]
+other = "View original"
+[participants]
+other = "Participants"
+[resultat]
+other = "Result"
+[fitxa_bgg]
+other = "BoardGameGeek entry"
+[anteriors]
+other = "← Previous"
+[seguents]
+other = "Next →"
+[adreca_nota]
+other = "Very close to Plaça Espanya. Super central!"
+[calendari_nom]
+other = "Maquetisme i Simulació game sessions"
+[administrador]
+other = "site admin"
+[arxius_intro]
+other = "Members can add new resources from the {{ .admin }}."
+[reviews_intro]
+other = "Members can publish their review from the {{ .admin }}."
+[aars_intro]
+other = "Members can publish their AAR from the {{ .admin }}."
+[calendari_embed_alt]
+other = "Club game sessions calendar"
+[arxius]
+other = "Archives"
+[sobre_mis]
+other = "About MiS"

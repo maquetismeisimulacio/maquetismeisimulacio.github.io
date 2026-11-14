@@ -2,7 +2,11 @@
 
 Nova web del club **Maquetisme i Simulació (MiS)**, feta amb [Hugo](https://gohugo.io/) (site estàtic) i [Sveltia CMS](https://sveltiacms.app/) (CMS git-based, successor de Netlify/Decap CMS). Substitueix el Google Sites antic (`sites.google.com/view/maquetismeisimulacio`).
 
-Seccions migrades del site antic: **Inici + Calendari**, **Sobre MiS** (FAQ), **Instagram**, **X/Twitter** i **Arxius** (repositori de recursos, inclou el PDF de regles de Twilight Imperium 4 que hi havia al Drive). Seccions noves per als socis: **Reviews** i **AARs** (After Action Reports).
+Seccions migrades del site antic: **Inici + Calendari**, **Sobre MiS** (FAQ), **Instagram**, **X/Twitter** (pàgines accessibles des del peu, ja no són al menú) i **Arxius** (repositori de recursos, inclou el PDF de regles de Twilight Imperium 4 que hi havia al Drive). Seccions noves per als socis: **Reviews** i **AARs** (After Action Reports).
+
+## Multiidioma (ca / es / en)
+
+La web està en **català** (arrel, `/`), **castellà** (`/es/`) i **anglès** (`/en/`), amb un selector d'idioma a la capçalera. Les pàgines i seccions estàtiques tenen variants `*.es.md` / `*.en.md`; el calendari es genera directament en els 3 idiomes (`scripts/sync_calendar.py --locales ca,es,en`). Al CMS (Sveltia) s'ha activat `i18n: multiple_files`, de manera que cada entrada nova es pot crear/tradiruir per idioma.
 
 ## Estructura
 
@@ -10,16 +14,17 @@ Seccions migrades del site antic: **Inici + Calendari**, **Sobre MiS** (FAQ), **
 mis-blog/
 ├── config.toml              # Configuració de Hugo (títol, menús, permalinks)
 ├── content/                 # Contingut en Markdown (el que edita el CMS)
-│   ├── _index.md            # Portada
-│   ├── sobre-mis.md        # FAQ del club (migrat del Google Sites)
-│   ├── instagram.md / twitter.md
-│   ├── calendari/           # Esdeveniments (sincronitzats del Google Calendar + nous via CMS)
+│   ├── _index.md (+ .es.md / .en.md)   # Portada, textos per idioma (editable des del CMS)
+│   ├── sobre-mis.md        # FAQ del club (migrat del Google Sites, traduït)
+│   ├── instagram.md / twitter.md       # (fora del menú; accessibles des del peu de pàgina)
+│   ├── calendari/           # Esdeveniments en 3 idiomes (sync del Google Calendar + nous via CMS)
 │   ├── arxius/              # Repositori de recursos digitals
 │   ├── reviews/             # Reviews dels socis (nova)
 │   └── aars/                # AARs dels socis (nova)
+├── i18n/
+│   └── ca.toml / es.toml / en.toml   # Textos de la interfície (capçalera, peu, botons)
 ├── data/
-│   ├── club.yaml            # Contacte, xarxes, calendari, Drive (editable des del CMS)
-│   └── portada.yaml         # Textos de la portada (editable des del CMS)
+│   └── club.yaml            # Contacte, xarxes, calendari, Drive (editable des del CMS)
 ├── layouts/                 # Plantilles Hugo (tema propi, sense dependències)
 ├── assets/css/style.css
 ├── static/

@@ -17,28 +17,53 @@ backend:
 
 media_folder: "static/images"
 public_folder: "/images"
-media_folder_for_collections: true   # cada col·lecció pot sobreescriure media_folder/public_folder
 
 locale: ca
 publish_mode: simple   # canvieu a editorial_workflow si voleu revisió amb PR
+
+# Web multiidioma: català (arrel), castellà (/es/) i anglès (/en/).
+# Amb multiple_files cada entrada té variants .es.md / .en.md.
+# Als camps: i18n: true = traduïble, i18n: duplicate = es copia igual, i18n: false = no es toca.
+i18n:
+  structure: multiple_files
+  locales: [ca, es, en]
+  default_locale: ca
+
 slug:
   encoding: "unicode"
   sanitize_replacement: "-"
 
 collections:
-  # ---- Portada (textos de la home, llegits per Hugo des de data/portada.yaml)
+  # ---- Portada (textos de la home, una variant per idioma a content/_index*.md)
   - name: portada
     label: "Portada"
     files:
-      - name: portada
-        label: "Textos de la portada"
-        file: data/portada.yaml
+      - name: home-ca
+        label: "Portada (català)"
+        file: content/_index.md
         fields:
+          - { label: "Títol", name: title, widget: string }
           - { label: "Lema (tagline)", name: tagline, widget: string }
           - { label: "Llistat de jocs", name: ludics, widget: string }
           - { label: "Avís del calendari", name: avis_calendari, widget: text }
+      - name: home-es
+        label: "Portada (español)"
+        file: content/_index.es.md
+        fields:
+          - { label: "Título", name: title, widget: string }
+          - { label: "Lema (tagline)", name: tagline, widget: string }
+          - { label: "Listado de juegos", name: ludics, widget: string }
+          - { label: "Aviso del calendario", name: avis_calendari, widget: text }
+      - name: home-en
+        label: "Portada (English)"
+        file: content/_index.en.md
+        fields:
+          - { label: "Title", name: title, widget: string }
+          - { label: "Tagline", name: tagline, widget: string }
+          - { label: "Games list", name: ludics, widget: string }
+          - { label: "Calendar notice", name: avis_calendari, widget: text }
 
-  # ---- Dades del club (contacte, xarxes, calendari, Drive) a data/club.yaml
+  # ---- Dades del club (contacte, xarxes, calendari, Drive) a data/club.yaml (comunes a tots els idiomes)
   - name: club
     label: "El club"
     files:
@@ -49,7 +74,6 @@ collections:
           - { label: "Nom del club", name: nom, widget: string }
           - { label: "Correu", name: email, widget: string }
           - { label: "Adreça", name: adreca, widget: string }
-          - { label: "Nota de l'adreça", name: adreca_nota, widget: string }
           - { label: "Instagram (usuari)", name: instagram, widget: string }
           - { label: "Instagram (URL)", name: instagram_url, widget: string }
           - { label: "X/Twitter (usuari)", name: twitter, widget: string }
@@ -58,88 +82,93 @@ collections:
           - { label: "Bluesky (URL)", name: bluesky_url, widget: string }
           - { label: "Calendari: iframe embed (URL)", name: calendari_embed, widget: string }
           - { label: "Calendari: enllaç ICS públic", name: calendari_ics, widget: string }
-          - { label: "Calendari: nom", name: calendari_nom, widget: string }
           - { label: "Carpeta de recursos a Google Drive", name: drive_url, widget: string }
 
-  # ---- Pàgines estàtiques (Sobre MiS, Instagram, X/Twitter)
+  # ---- Pàgines estàtiques (Sobre MiS, Instagram, X/Twitter) en els 3 idiomes
   - name: pagines
+    i18n: true
     label: "Pàgines"
     folder: "content"
     filter:
       field: title
-      pattern: '^(Sobre MiS|Instagram|X \(Twitter\))$'
+      pattern: '^(Sobre MiS|About MiS|Instagram|X \(Twitter\))$'
     fields:
-      - { label: "Títol", name: title, widget: string }
-      - { label: "Descripció (SEO)", name: description, widget: string, required: false }
-      - { label: "Contingut", name: body, widget: markdown }
+      - { label: "Títol", name: title, widget: string, i18n: true }
+      - { label: "Descripció (SEO)", name: description, widget: string, required: false, i18n: true }
+      - { label: "Contingut", name: body, widget: markdown, i18n: true }
 
   # ---- Calendari d'esdeveniments
   - name: calendari
+    i18n: true
     label: "Calendari"
     folder: "content/calendari"
     create: true
     slug: "{{fields.uid | default (slug)}}-{{year}}{{month}}{{day}}"
     fields:
-      - { label: "Títol", name: title, widget: string }
-      - { label: "Inici", name: date, widget: datetime }
-      - { label: "Fi", name: end, widget: datetime, required: false }
-      - { label: "Ubicació", name: ubicacio, widget: string, required: false, default: "Local de MiS, C/ Princep Jordi 21-23, Barcelona" }
-      - { label: "Descripció", name: body, widget: markdown, required: false }
-      - { label: "UID (només si ve del calendari Google)", name: uid, widget: hidden, required: false }
-      - { label: "Origen", name: origen, widget: hidden, default: "cms" }
+      - { label: "Títol", name: title, widget: string, i18n: true }
+      - { label: "Inici", name: date, widget: datetime, i18n: duplicate }
+      - { label: "Fi", name: end, widget: datetime, required: false, i18n: duplicate }
+      - { label: "Ubicació", name: ubicacio, widget: string, required: false, default: "Local de MiS, C/ Princep Jordi 21-23, Barcelona", i18n: duplicate }
+      - { label: "Descripció", name: body, widget: markdown, required: false, i18n: true }
+      - { label: "UID (només si ve del calendari Google)", name: uid, widget: hidden, required: false, i18n: false }
+      - { label: "Origen", name: origen, widget: hidden, default: "cms", i18n: false }
 
   # ---- Arxius / repositori de recursos digitals
   - name: arxius
+    i18n: true
     label: "Arxius"
     folder: "content/arxius"
     create: true
     media_folder: "static/arxius"
     public_folder: "/arxius"
     fields:
-      - { label: "Títol", name: title, widget: string }
-      - { label: "Descripció", name: descripcio, widget: text, required: false }
+      - { label: "Títol", name: title, widget: string, i18n: true }
+      - { label: "Descripció", name: descripcio, widget: text, required: false, i18n: true }
       - label: "Categoria"
         name: categoria
         widget: select
+        i18n: duplicate
         options: ["Regles/Manuals", "Escenaris", "Eines", "Enllaços", "Altres"]
-      - { label: "Fitxer (pujar al web)", name: fitxer, widget: file, required: false, media_folder: "static/arxius", public_folder: "/arxius" }
-      - { label: "Enllaç extern (Drive, web...)", name: url_externa, widget: string, required: false }
-      - { label: "Data", name: date, widget: datetime, type: date, format: "YYYY-MM-DD" }
+      - { label: "Fitxer (pujar al web)", name: fitxer, widget: file, required: false, media_folder: "static/arxius", public_folder: "/arxius", i18n: duplicate }
+      - { label: "Enllaç extern (Drive, web...)", name: url_externa, widget: string, required: false, i18n: duplicate }
+      - { label: "Data", name: date, widget: datetime, type: date, format: "YYYY-MM-DD", i18n: duplicate }
 
   # ---- Reviews (nova secció)
   - name: reviews
+    i18n: true
     label: "Reviews"
     folder: "content/reviews"
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     sortable_fields: ["date", "title", "autor"]
     fields:
-      - { label: "Títol", name: title, widget: string }
-      - { label: "Autor/a", name: autor, widget: string }
-      - { label: "Data", name: date, widget: datetime, type: date, format: "YYYY-MM-DD" }
-      - { label: "Joc", name: joc, widget: string }
-      - { label: "Enllaç a BoardGameGeek", name: bgg_url, widget: string, required: false }
-      - { label: "Puntuació (0-10)", name: puntuacio, widget: number, required: false, min: 0, max: 10, step: 0.5 }
-      - { label: "Imatge de portada", name: imatge, widget: image, required: false }
-      - { label: "Etiquetes", name: etiquetes, widget: list, required: false }
-      - { label: "Contingut", name: body, widget: markdown }
-      - { label: "Esborrany", name: draft, widget: boolean, default: false, required: false }
+      - { label: "Títol", name: title, widget: string, i18n: true }
+      - { label: "Autor/a", name: autor, widget: string, i18n: duplicate }
+      - { label: "Data", name: date, widget: datetime, type: date, format: "YYYY-MM-DD", i18n: duplicate }
+      - { label: "Joc", name: joc, widget: string, i18n: duplicate }
+      - { label: "Enllaç a BoardGameGeek", name: bgg_url, widget: string, required: false, i18n: duplicate }
+      - { label: "Puntuació (0-10)", name: puntuacio, widget: number, required: false, min: 0, max: 10, step: 0.5, i18n: duplicate }
+      - { label: "Imatge de portada", name: imatge, widget: image, required: false, i18n: duplicate }
+      - { label: "Etiquetes", name: etiquetes, widget: list, required: false, i18n: true }
+      - { label: "Contingut", name: body, widget: markdown, i18n: true }
+      - { label: "Esborrany", name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
 
   # ---- AARs (After Action Reports) (nova secció)
   - name: aars
+    i18n: true
     label: "AARs"
     folder: "content/aars"
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     sortable_fields: ["date", "title", "autor"]
     fields:
-      - { label: "Títol", name: title, widget: string }
-      - { label: "Autor/a", name: autor, widget: string }
-      - { label: "Data de la partida", name: date, widget: datetime, type: date, format: "YYYY-MM-DD" }
-      - { label: "Joc / sistema", name: joc_sistema, widget: string }
-      - { label: "Escenari", name: escenari, widget: string, required: false }
-      - { label: "Participants", name: participants, widget: list, required: false }
-      - { label: "Resultat", name: resultat, widget: string, required: false }
-      - { label: "Fotos", name: imatges, widget: list, field: { label: "Foto", name: foto, widget: image }, required: false }
-      - { label: "Crònica (AAR)", name: body, widget: markdown }
-      - { label: "Esborrany", name: draft, widget: boolean, default: false, required: false }
+      - { label: "Títol", name: title, widget: string, i18n: true }
+      - { label: "Autor/a", name: autor, widget: string, i18n: duplicate }
+      - { label: "Data de la partida", name: date, widget: datetime, type: date, format: "YYYY-MM-DD", i18n: duplicate }
+      - { label: "Joc / sistema", name: joc_sistema, widget: string, i18n: duplicate }
+      - { label: "Escenari", name: escenari, widget: string, required: false, i18n: true }
+      - { label: "Participants", name: participants, widget: list, required: false, i18n: true }
+      - { label: "Resultat", name: resultat, widget: string, required: false, i18n: true }
+      - { label: "Fotos", name: imatges, widget: list, required: false, i18n: duplicate, field: { label: "Foto", name: foto, widget: image } }
+      - { label: "Crònica (AAR)", name: body, widget: markdown, i18n: true }
+      - { label: "Esborrany", name: draft, widget: boolean, default: false, required: false, i18n: duplicate }
