@@ -116,7 +116,8 @@ a:hover { color: var(--accent); }
 /* Cards */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  /* auto-fit: les columnes buides col·lapsen, així una sola targeta ocupa tot l'ample */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1rem;
   margin: 1rem 0 1.4rem;
 }
