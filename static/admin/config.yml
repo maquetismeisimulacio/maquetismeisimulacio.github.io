@@ -8,7 +8,7 @@
 
 backend:
   name: github
-  repo: USUARI/mis-blog   # TODO: canviar pel vostre repositori de GitHub, ex. tonicebrian/mis-blog
+  repo: maquetismeisimulacio/maquetismeisimulacio.github.io
   branch: main
   # base_url: https://EL-VOSTRE-AUTHENTICATOR.workers.dev   # opcional, si useu Sveltia CMS Authenticator
 

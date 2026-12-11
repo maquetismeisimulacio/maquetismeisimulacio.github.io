@@ -1,4 +1,4 @@
-baseURL = 'https://maquetismeisimulacio.example.org/'
+baseURL = 'https://maquetismeisimulacio.github.io/'
 defaultContentLanguage = 'ca'
 defaultContentLanguageInSubdir = false   # el català a l'arrel, es/en a /es/ i /en/
 buildFuture = true                        # els esdeveniments del calendari tenen dates futures
